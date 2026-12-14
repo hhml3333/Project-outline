@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>弹簧货道自动售货柜 控制板 接口与接线说明书</title>
+<style>
+  @page {
+    size: A4;
+    margin: 17mm 15mm 18mm 15mm;
+    @top-left {
+      content: "弹簧货道自动售货柜 · 控制板";
+      font-family: "Noto Sans CJK SC";
+      font-size: 7.6pt; color: #8a94a0;
+    }
+    @top-right {
+      content: "接口与接线说明书  V3.2";
+      font-family: "Noto Sans CJK SC";
+      font-size: 7.6pt; color: #8a94a0;
+    }
+    @bottom-center {
+      content: "程序组项目资料 · 第 " counter(page) " 页 / 共 " counter(pages) " 页";
+      font-family: "Noto Sans CJK SC";
+      font-size: 7.6pt; color: #8a94a0;
+    }
+  }
+  @page :first {
+    @top-left { content: ""; }
+    @top-right { content: ""; }
+    @bottom-center { content: ""; }
+  }
+
+  * { box-sizing: border-box; }
+  html { font-family: "Noto Sans CJK SC", "Noto Sans SC", sans-serif; }
+  body { margin: 0; color: #1e242c; font-size: 9.2pt; line-height: 1.55; }
+
+  .cover { height: 250mm; position: relative; page-break-after: always; }
+  .cover .bar { height: 5mm; background: #1f3a5f; margin-bottom: 22mm; }
+  .cover .kicker { font-size: 9pt; letter-spacing: .22em; color: #5b6b7f; margin-bottom: 6mm; }
+  .cover h1 { font-size: 27pt; line-height: 1.28; margin: 0 0 4mm 0; color: #12233a; font-weight: 700; }
+  .cover h2 { font-size: 13pt; font-weight: 400; color: #41546b; margin: 0 0 12mm 0; }
+  .cover .rule { width: 34mm; height: 2.4pt; background: #1f3a5f; margin-bottom: 12mm; }
+  .cover table.meta { width: 100%; border-collapse: collapse; font-size: 9pt; }
+  .cover table.meta td { padding: 2.6mm 0; border-bottom: .4pt solid #d8dee6; vertical-align: top; }
+  .cover table.meta td.k { width: 30mm; color: #6b7a8c; }
+  .cover .abs { margin-top: 10mm; font-size: 8.8pt; color: #41546b; background: #f4f7fa;
+                border-left: 2.2pt solid #1f3a5f; padding: 4mm 5mm; }
+  .cover .foot { position: absolute; bottom: 0; left: 0; right: 0; font-size: 8.4pt; color: #7b8898; }
+
+  h3.sec { font-size: 14pt; color: #12233a; margin: 0 0 3mm 0; padding-bottom: 2mm;
+           border-bottom: 1.4pt solid #1f3a5f; page-break-after: avoid; }
+  h3.sec .no { color: #1f3a5f; margin-right: 3mm; }
+  h4.sub { font-size: 10.4pt; color: #1f3a5f; margin: 5mm 0 2.2mm 0; page-break-after: avoid; }
+  h4.sub span.tag { font-size: 8pt; color: #7b8898; font-weight: 400; margin-left: 2mm; }
+  p { margin: 0 0 2.4mm 0; }
+  .muted { color: #6b7a8c; }
+
+  table.t { width: 100%; border-collapse: collapse; font-size: 8.5pt; margin: 2mm 0 4mm 0; }
+  table.t th { background: #1f3a5f; color: #fff; font-weight: 500; text-align: left;
+               padding: 1.9mm 2.2mm; border: .4pt solid #1f3a5f; }
+  table.t td { padding: 1.6mm 2.2mm; border: .4pt solid #cfd8e3; vertical-align: top; }
+  table.t tbody tr:nth-child(even) td { background: #f6f8fb; }
+  table.t td.c, table.t th.c { text-align: center; }
+  table.t td.mono { font-family: "Noto Sans Mono CJK SC", monospace; }
+  table.t tr.grp td { background: #e7edf4 !important; font-weight: 600; color: #1f3a5f; }
+  table.t { page-break-inside: avoid; }
+  table.t.long { page-break-inside: auto; }
+  table.t.dense { font-size: 8pt; }
+  table.t.dense td { padding: 1.0mm 2.2mm; }
+  table.t.dense th { padding: 1.5mm 2.2mm; }
+  table.t tr { page-break-inside: avoid; }
+  caption { caption-side: top; text-align: left; font-size: 8pt; color: #6b7a8c; padding-bottom: 1.2mm; }
+
+  .fig { margin: 2mm 0 2mm 0; page-break-inside: avoid; }
+  .fig svg { width: 100%; height: auto; display: block; }
+  .figcap { font-size: 8pt; color: #6b7a8c; text-align: center; margin-top: 1.5mm; }
+
+  .note { background: #f4f7fa; border-left: 2.2pt solid #1f3a5f; padding: 2.8mm 4mm;
+          font-size: 8.6pt; margin: 2mm 0 4mm 0; page-break-inside: avoid; }
+  .warn { background: #fdf5ee; border-left: 2.2pt solid #c2703a; padding: 2.8mm 4mm;
+          font-size: 8.6pt; margin: 2mm 0 4mm 0; page-break-inside: avoid; }
+  .note b, .warn b { color: #12233a; }
+
+  .blk { border: .5pt solid #cfd8e3; margin: 0 0 4mm 0; page-break-inside: avoid; }
+  .blk .h { background: #eef2f7; padding: 1.8mm 3mm; font-size: 9.4pt; font-weight: 600; color: #1f3a5f;
+            border-bottom: .5pt solid #cfd8e3; }
+  .blk .b { padding: 2.6mm 3mm 1.2mm 3mm; }
+  .blk table.t { margin: 0 0 2mm 0; }
+
+  ul.clean { margin: 0 0 3mm 0; padding-left: 4.4mm; }
+  ul.clean li { margin-bottom: 1.1mm; }
+  .sect { page-break-before: always; }
+  .flow { page-break-before: auto; margin-top: 7mm; }
+</style>
+</head>
+<body>
+
+<div class="cover">
+  <div class="bar"></div>
+  <div class="kicker">项 目 交 付 资 料</div>
+  <h1>弹簧货道自动售货柜<br>控制板 接口与接线说明书</h1>
+  <h2>10 路弹簧货道驱动 · 4G 联网 · 隔离 RS485</h2>
+  <div class="rule"></div>
+
+  <table class="meta">
+    <tr><td class="k">文档版本</td><td>V3.2（取消板载测试点；DTU 供电保险位号按图改为 F14）</td></tr>
+    <tr><td class="k">适用板卡</td><td>售货柜控制板，100 × 100 mm，双层板</td></tr>
+    <tr><td class="k">主控</td><td>STM32F407VGT6-PRO 核心板（2 × 20P 排针）</td></tr>
+    <tr><td class="k">货道驱动</td><td>10 路独立 P-MOS 高边输出，12V / 3A 每路</td></tr>
+    <tr><td class="k">联网</td><td>亿佰特 E840-DTU(4G)-485，经隔离 RS485 对接</td></tr>
+    <tr><td class="k">供电</td><td>机柜电源直接提供 24V / 12V / 5V，本板不做电源转换</td></tr>
+    <tr><td class="k">资料范围</td><td>对外接口、引脚定义、接线与焊接要求</td></tr>
+  </table>
+
+  <div class="abs">
+    <b>文档说明：</b>本说明书仅描述控制板的对外接口、连接器引脚定义与接线要求，用于线束制作、装配与联调。
+    板内器件级连接（每个元件每个引脚的对接关系）另见工程内部落图资料，不在本文件范围内。
+    板上不设测试点，测量一律在连接器端子或器件焊盘上取点。
+  </div>
+
+  <div class="foot">程序组项目资料 · 内部使用</div>
+</div>
+
+<h3 class="sec"><span class="no">1</span>总体框图</h3>
+
+<p>控制板位于机柜电源、货道线束与 4G DTU 之间，自身<b>不做任何电压转换</b>，只完成输入保护、功率分配、
+10 路货道驱动与 485 电平隔离。24V 灯带由机柜电源直接供电，不经过本板。</p>
+
+<div class="fig">
+<svg viewBox="0 0 760 430" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <style>
+      .bx  { fill: #ffffff; stroke: #1f3a5f; stroke-width: 1.2; }
+      .bxa { fill: #eef2f7; stroke: #1f3a5f; stroke-width: 1.2; }
+      .bxo { fill: #f7f9fc; stroke: #8a99ab; stroke-width: 1; stroke-dasharray: 4 3; }
+      .t   { font-family: "Noto Sans CJK SC"; font-size: 10px; fill: #12233a; }
+      .tb  { font-family: "Noto Sans CJK SC"; font-size: 10px; fill: #12233a; font-weight: 700; }
+      .ts  { font-family: "Noto Sans CJK SC"; font-size: 8.5px; fill: #5b6b7f; }
+      .ln  { stroke: #1f3a5f; stroke-width: 1.1; fill: none; }
+      .ln2 { stroke: #8a99ab; stroke-width: 1; fill: none; stroke-dasharray: 4 3; }
+      .lb  { font-family: "Noto Sans CJK SC"; font-size: 8.5px; fill: #1f3a5f; }
+      .ah  { fill: #1f3a5f; }
+    </style>
+  </defs>
+
+  <rect class="bx" x="8" y="176" width="104" height="86" rx="2"/>
+  <text class="tb" x="60" y="199" text-anchor="middle">机柜电源</text>
+  <text class="ts" x="60" y="216" text-anchor="middle">24V / 12V / 5V</text>
+  <text class="ts" x="60" y="231" text-anchor="middle">5V 最大 10A</text>
+  <text class="ts" x="60" y="246" text-anchor="middle">板外自带</text>
+
+  <rect class="bxo" x="8" y="60" width="104" height="66" rx="2"/>
+  <text class="tb" x="60" y="84" text-anchor="middle">机箱灯带</text>
+  <text class="ts" x="60" y="100" text-anchor="middle">24V 常亮</text>
+  <text class="ts" x="60" y="115" text-anchor="middle">直连电源，不上板</text>
+  <line class="ln2" x1="60" y1="176" x2="60" y2="126"/>
+  <text class="lb" x="66" y="155">24V</text>
+
+  <rect class="bxo" x="140" y="34" width="436" height="374" rx="3"/>
+  <text class="ts" x="148" y="52">控制板  100 × 100 mm</text>
+
+  <rect class="bxa" x="156" y="150" width="118" height="92" rx="2"/>
+  <text class="tb" x="215" y="172" text-anchor="middle">电源入口</text>
+  <text class="ts" x="215" y="189" text-anchor="middle">J1 12V / J2 5V</text>
+  <text class="ts" x="215" y="204" text-anchor="middle">保险 + 防反接</text>
+  <text class="ts" x="215" y="219" text-anchor="middle">TVS + 滤波</text>
+  <text class="ts" x="215" y="234" text-anchor="middle">单点接地 R44</text>
+
+  <rect class="bxa" x="302" y="150" width="118" height="92" rx="2"/>
+  <text class="tb" x="361" y="172" text-anchor="middle">主控</text>
+  <text class="ts" x="361" y="189" text-anchor="middle">U1 核心板</text>
+  <text class="ts" x="361" y="204" text-anchor="middle">STM32F407VGT6</text>
+  <text class="ts" x="361" y="219" text-anchor="middle">5V 输入 / 3.3V 输出</text>
+  <text class="ts" x="361" y="234" text-anchor="middle">SWD + 调试串口</text>
+
+  <rect class="bxa" x="302" y="278" width="118" height="88" rx="2"/>
+  <text class="tb" x="361" y="300" text-anchor="middle">货道驱动</text>
+  <text class="ts" x="361" y="317" text-anchor="middle">10 路 P-MOS 高边</text>
+  <text class="ts" x="361" y="332" text-anchor="middle">12V / 3A 每路</text>
+  <text class="ts" x="361" y="347" text-anchor="middle">PPTC + TVS 保护</text>
+
+  <rect class="bxa" x="442" y="150" width="106" height="92" rx="2"/>
+  <text class="tb" x="495" y="172" text-anchor="middle">通信隔离</text>
+  <text class="ts" x="495" y="189" text-anchor="middle">U2 隔离 485</text>
+  <text class="ts" x="495" y="204" text-anchor="middle">3.3V 供电</text>
+  <text class="ts" x="495" y="219" text-anchor="middle">120Ω 端接 JP1</text>
+  <text class="ts" x="495" y="234" text-anchor="middle">F14 供 DTU</text>
+
+  <rect class="bx" x="604" y="278" width="148" height="88" rx="2"/>
+  <text class="tb" x="678" y="300" text-anchor="middle">货道板 × 10</text>
+  <text class="ts" x="678" y="317" text-anchor="middle">J3 信号 10P</text>
+  <text class="ts" x="678" y="332" text-anchor="middle">J4 电源 4P</text>
+  <text class="ts" x="678" y="347" text-anchor="middle">弹簧电机 12V</text>
+
+  <rect class="bx" x="604" y="150" width="148" height="88" rx="2"/>
+  <text class="tb" x="678" y="172" text-anchor="middle">E840-DTU(4G)-485</text>
+  <text class="ts" x="678" y="189" text-anchor="middle">J5 485 3P</text>
+  <text class="ts" x="678" y="204" text-anchor="middle">J6 供电 2P</text>
+  <text class="ts" x="678" y="219" text-anchor="middle">4G 全网通</text>
+  <text class="ts" x="678" y="234" text-anchor="middle">天线 / SIM</text>
+
+  <rect class="bxo" x="604" y="52" width="148" height="60" rx="2"/>
+  <text class="tb" x="678" y="76" text-anchor="middle">云平台</text>
+  <text class="ts" x="678" y="93" text-anchor="middle">下发取货指令 / 状态回传</text>
+
+  <line class="ln" x1="112" y1="200" x2="152" y2="200"/>
+  <polygon class="ah" points="152,200 145,196.5 145,203.5"/>
+  <text class="lb" x="116" y="194">12V / 5V</text>
+
+  <line class="ln" x1="274" y1="188" x2="298" y2="188"/>
+  <polygon class="ah" points="298,188 291,184.5 291,191.5"/>
+  <text class="lb" x="277" y="182">5V</text>
+
+  <line class="ln" x1="361" y1="242" x2="361" y2="274"/>
+  <polygon class="ah" points="361,274 357.5,267 364.5,267"/>
+  <text class="lb" x="366" y="263">10 × GPIO</text>
+
+  <line class="ln" x1="420" y1="180" x2="438" y2="180"/>
+  <polygon class="ah" points="438,180 431,176.5 431,183.5"/>
+  <text class="lb" x="429" y="174" text-anchor="middle" style="font-size:7px">TTL</text>
+
+  <line class="ln" x1="420" y1="320" x2="600" y2="320"/>
+  <polygon class="ah" points="600,320 593,316.5 593,323.5"/>
+  <text class="lb" x="426" y="314">10 路 12V 高边 → 货道电机</text>
+
+  <line class="ln" x1="548" y1="176" x2="600" y2="176"/>
+  <polygon class="ah" points="600,176 593,172.5 593,179.5"/>
+  <text class="lb" x="574" y="170" text-anchor="middle" style="font-size:7.5px">A/B/GND</text>
+
+  <line class="ln" x1="548" y1="216" x2="600" y2="216"/>
+  <polygon class="ah" points="600,216 593,212.5 593,219.5"/>
+  <text class="lb" x="574" y="210" text-anchor="middle" style="font-size:7.5px">12V</text>
+
+  <line class="ln2" x1="678" y1="150" x2="678" y2="112"/>
+  <polygon class="ah" points="678,112 674.5,119 681.5,119"/>
+  <text class="lb" x="684" y="134">4G</text>
+</svg>
+<div class="figcap">图 1　控制板在整机中的位置与对外接口（虚线框内为本板）</div>
+</div>
+
+<table class="t">
+<caption>表 1　板级接口一览</caption>
+<thead><tr><th style="width:12%">接口</th><th style="width:14%">规格</th><th style="width:22%">连接对象</th><th>用途</th></tr></thead>
+<tbody>
+<tr><td class="c">J1</td><td class="c">3.81mm 2P</td><td>机柜电源 12V</td><td>货道电机功率输入，板上经保险与防反接后形成 12V_P</td></tr>
+<tr><td class="c">J2</td><td class="c">3.81mm 2P</td><td>机柜电源 5V</td><td>控制电路供电，板上形成 5V，供核心板</td></tr>
+<tr><td class="c">J3</td><td class="c">3.81mm 10P</td><td>货道线束</td><td>10 路独立货道控制信号，每路 12V 高边输出</td></tr>
+<tr><td class="c">J4</td><td class="c">3.81mm 4P</td><td>货道线束</td><td>货道电机电源，12V_P 与 PGND 各两针</td></tr>
+<tr><td class="c">J5</td><td class="c">3.81mm 3P</td><td>E840-DTU(4G)-485</td><td>隔离 RS485：A、B、隔离侧地</td></tr>
+<tr><td class="c">J6</td><td class="c">3.81mm 2P</td><td>E840-DTU(4G)-485</td><td>DTU 供电，12V_P 经 F14 输出</td></tr>
+</tbody>
+</table>
+
+<div class="note">
+<b>地系统：</b>控制地 <b>GND</b>（主控、5V 侧）与功率地 <b>PGND</b>（12V 侧、驱动器、货道、DTU 供电回路）在板上通过
+R44（0Ω）单点连接。接线时 PGND 与 GND 不要在外部分别接地，避免形成地环路。
+</div>
+
+<div class="sect">
+<h3 class="sec"><span class="no">2</span>连接器引脚定义</h3>
+
+<p class="muted">方向以本板为参照：<b>输出</b>指本板向外部提供信号或电源，<b>输入</b>指外部向本板提供。所有连接器均为 3.81mm 间距螺钉端子。</p>
+
+<h4 class="sub">2.1　J1　12V 输入<span class="tag">3.81mm 2P</span></h4>
+<table class="t">
+<thead><tr><th style="width:10%" class="c">脚位</th><th style="width:24%">名称</th><th style="width:14%" class="c">方向</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="c">1</td><td>12V</td><td class="c">输入</td><td>机柜电源 12V 正极，进板后先过 F11（10A 慢断）</td></tr>
+<tr><td class="c">2</td><td>PGND</td><td class="c">—</td><td>12V 回路地，即功率地</td></tr>
+</tbody>
+</table>
+
+<h4 class="sub">2.2　J2　5V 输入<span class="tag">3.81mm 2P</span></h4>
+<table class="t">
+<thead><tr><th style="width:10%" class="c">脚位</th><th style="width:24%">名称</th><th style="width:14%" class="c">方向</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="c">1</td><td>5V</td><td class="c">输入</td><td>机柜电源 5V 正极（最大 10A），进板后先过 F12（3A 慢断）</td></tr>
+<tr><td class="c">2</td><td>GND</td><td class="c">—</td><td>5V 回路地，即控制地</td></tr>
+</tbody>
+</table>
+
+<h4 class="sub">2.3　J3　货道控制信号<span class="tag">3.81mm 10P</span></h4>
+<table class="t">
+<thead><tr><th style="width:10%" class="c">脚位</th><th style="width:24%">名称</th><th style="width:14%" class="c">方向</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="c">1</td><td>SLOT1_SIG</td><td class="c">输出</td><td>1 号货道控制端，高边 12V / 3A</td></tr>
+<tr><td class="c">2</td><td>SLOT2_SIG</td><td class="c">输出</td><td>2 号货道控制端</td></tr>
+<tr><td class="c">3</td><td>SLOT3_SIG</td><td class="c">输出</td><td>3 号货道控制端</td></tr>
+<tr><td class="c">4</td><td>SLOT4_SIG</td><td class="c">输出</td><td>4 号货道控制端</td></tr>
+<tr><td class="c">5</td><td>SLOT5_SIG</td><td class="c">输出</td><td>5 号货道控制端</td></tr>
+<tr><td class="c">6</td><td>SLOT6_SIG</td><td class="c">输出</td><td>6 号货道控制端</td></tr>
+<tr><td class="c">7</td><td>SLOT7_SIG</td><td class="c">输出</td><td>7 号货道控制端</td></tr>
+<tr><td class="c">8</td><td>SLOT8_SIG</td><td class="c">输出</td><td>8 号货道控制端</td></tr>
+<tr><td class="c">9</td><td>SLOT9_SIG</td><td class="c">输出</td><td>9 号货道控制端</td></tr>
+<tr><td class="c">10</td><td>SLOT10_SIG</td><td class="c">输出</td><td>10 号货道控制端</td></tr>
+</tbody>
+</table>
+<div class="warn"><b>线束注意：</b>货道侧为 10 路独立两线电机，控制线原为两两并压，需按 1~10 逐根重新压接后再插入 J3。
+压接完成后逐路用万用表核对：J3 第 n 脚 → 第 n 号货道板信号端，不得串位。</div>
+
+<h4 class="sub">2.4　J4　货道电机电源<span class="tag">3.81mm 4P</span></h4>
+<table class="t">
+<thead><tr><th style="width:10%" class="c">脚位</th><th style="width:24%">名称</th><th style="width:14%" class="c">方向</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="c">1</td><td>12V_P</td><td class="c">输出</td><td>货道电机电源正，与 J4.2 同电位</td></tr>
+<tr><td class="c">2</td><td>12V_P</td><td class="c">输出</td><td>与 J4.1 并联，分担 10 路电机总电流</td></tr>
+<tr><td class="c">3</td><td>PGND</td><td class="c">—</td><td>货道电机电源地，与 J4.4 同电位</td></tr>
+<tr><td class="c">4</td><td>PGND</td><td class="c">—</td><td>与 J4.3 并联</td></tr>
+</tbody>
+</table>
+
+<h4 class="sub">2.5　J5　隔离 RS485<span class="tag">3.81mm 3P</span></h4>
+<table class="t">
+<thead><tr><th style="width:10%" class="c">脚位</th><th style="width:24%">名称</th><th style="width:14%" class="c">方向</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="c">1</td><td>RS485_G</td><td class="c">—</td><td>隔离侧地，只与 DTU 的 GND 相连，<b>不与板内 GND 相通</b></td></tr>
+<tr><td class="c">2</td><td>RS485_A</td><td class="c">双向</td><td>485 差分 A（对应 DTU 的 A）</td></tr>
+<tr><td class="c">3</td><td>RS485_B</td><td class="c">双向</td><td>485 差分 B（对应 DTU 的 B）</td></tr>
+</tbody>
+</table>
+
+<h4 class="sub">2.6　J6　DTU 供电<span class="tag">3.81mm 2P</span></h4>
+<table class="t">
+<thead><tr><th style="width:10%" class="c">脚位</th><th style="width:24%">名称</th><th style="width:14%" class="c">方向</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="c">1</td><td>DTU_12V</td><td class="c">输出</td><td>12V_P 经 F14（PPTC 1A/30V）后输出，接 DTU 的 DC+</td></tr>
+<tr><td class="c">2</td><td>PGND</td><td class="c">—</td><td>接 DTU 的 DC− / GND</td></tr>
+</tbody>
+</table>
+
+<h4 class="sub">2.7　与 DTU 的对接关系<span class="tag">E840-DTU(4G)-485</span></h4>
+<table class="t">
+<thead><tr><th style="width:16%">DTU 端子</th><th style="width:20%">DTU 定义</th><th style="width:16%">接到本板</th><th>说明</th></tr></thead>
+<tbody>
+<tr><td class="c">DC+</td><td>电源正</td><td class="c">J6.1</td><td>12V 供电，板内已限流保护</td></tr>
+<tr><td class="c">DC−</td><td>电源负</td><td class="c">J6.2</td><td>功率地 PGND</td></tr>
+<tr><td class="c">GND</td><td>信号地</td><td class="c">J5.1</td><td>隔离侧地，与 DC− 在 DTU 内部不构成回路</td></tr>
+<tr><td class="c">A</td><td>485 A</td><td class="c">J5.2</td><td>差分 A</td></tr>
+<tr><td class="c">B</td><td>485 B</td><td class="c">J5.3</td><td>差分 B</td></tr>
+<tr><td class="c">ANT</td><td>天线</td><td class="c">—</td><td>外接 4G 吸盘天线</td></tr>
+<tr><td class="c">RESTORE</td><td>恢复出厂</td><td class="c">—</td><td>不接，调试时手动短接使用</td></tr>
+</tbody>
+</table>
+<div class="note"><b>通信不通先查两处：</b>① A/B 是否接反（可临时对调 J5 的 2、3 脚验证）；② J5.1 是否误接到板内 GND 或机柜地。</div>
+</div>
+
+<div class="sect">
+<h3 class="sec"><span class="no">3</span>分块接口说明</h3>
+
+<p class="muted">按功能划分为四个区块，每块只列出<b>对外端口</b>与接线要求，器件级接法见工程内部落图资料。</p>
+
+<h4 class="sub">3.1　电源入口区<span class="tag">J1 / J2 / R44</span></h4>
+<div class="blk">
+  <div class="h">作用：为全板提供 12V_P、5V、GND、PGND 四路基础电源</div>
+  <div class="b">
+    <table class="t">
+      <thead><tr><th style="width:18%">端口</th><th style="width:16%">方向</th><th style="width:22%">电平</th><th>去向</th></tr></thead>
+      <tbody>
+      <tr><td class="c">J1.1 / J1.2</td><td class="c">输入</td><td class="c">12V / PGND</td><td>经 F11 → 防反接 → 磁珠 L1 后形成 12V_P</td></tr>
+      <tr><td class="c">J2.1 / J2.2</td><td class="c">输入</td><td class="c">5V / GND</td><td>经 F12 → 防反接后形成 5V</td></tr>
+      <tr><td class="c">12V_P</td><td class="c">板内</td><td class="c">≈ 12V</td><td>10 路驱动、J4、J6</td></tr>
+      <tr><td class="c">5V</td><td class="c">板内</td><td class="c">5V</td><td>U1 核心板 5V 输入</td></tr>
+      <tr><td class="c">GND / PGND</td><td class="c">—</td><td class="c">0V</td><td>经 R44 单点互连</td></tr>
+      </tbody>
+    </table>
+    <ul class="clean">
+      <li>12V 支路配 10A 慢断保险与 15V TVS，按“同时出货路数有限”的工况选型；若需 10 路同时运行，应按 30A 重新核算保险与电源容量。</li>
+      <li>12V_P 上并联 1000µF 电解，用于吸收电机换向与堵转时的电流突变。</li>
+      <li>GND 与 PGND 板内仅通过 R44（0Ω）一点相连，外部不要再额外接地。</li>
+    </ul>
+  </div>
+</div>
+
+<h4 class="sub">3.2　主控区<span class="tag">U1 / U2 供电 / C15 / C16</span></h4>
+<div class="blk">
+  <div class="h">作用：运行控制逻辑，接收云端指令并驱动 10 路货道</div>
+  <div class="b">
+    <table class="t">
+      <thead><tr><th style="width:18%">端口</th><th style="width:16%">方向</th><th style="width:22%">电平</th><th>去向</th></tr></thead>
+      <tbody>
+      <tr><td class="c">5V / 3.3V</td><td class="c">输入</td><td class="c">5V / 3.3V</td><td>核心板 5V 供电，3.3V 由核心板输出，供 U2</td></tr>
+      <tr><td class="c">SLOT1~10</td><td class="c">输出</td><td class="c">3.3V 推挽</td><td>PE0~PE9，接 10 路驱动输入</td></tr>
+      <tr><td class="c">UART2</td><td class="c">双向</td><td class="c">3.3V TTL</td><td>PA2 / PA3，接 U2 的 TX / RX（交叉）</td></tr>
+      <tr><td class="c">SWD</td><td class="c">—</td><td class="c">3.3V</td><td>核心板自带 5 针排针，直接烧录调试</td></tr>
+      </tbody>
+    </table>
+    <p class="muted" style="margin:1mm 0 2mm 0;">货道与 GPIO 对应：1→PE0、2→PE1、3→PE2、4→PE3、5→PE4、6→PE5、7→PE6、8→PE7、9→PE8、10→PE9。</p>
+    <ul class="clean">
+      <li>核心板为 2 × 20P 排针直插，焊盘与 H1 / H2 排母一一对应，丝印 1~80 与核心板标识一致。</li>
+      <li>核心板 5V 与 3.3V 入口各并 100nF 去耦，靠近排母放置。</li>
+    </ul>
+  </div>
+</div>
+
+<h4 class="sub">3.3　货道驱动区<span class="tag">10 路</span></h4>
+<div class="blk">
+  <div class="h">作用：把 3.3V 控制信号转换为 12V / 3A 高边输出</div>
+  <div class="b">
+    <table class="t">
+      <thead><tr><th style="width:18%">端口</th><th style="width:16%">方向</th><th style="width:22%">电平</th><th>去向</th></tr></thead>
+      <tbody>
+      <tr><td class="c">控制输入 ×10</td><td class="c">输入</td><td class="c">3.3V</td><td>来自 U1 的 PE0~PE9，经 100Ω 串阻</td></tr>
+      <tr><td class="c">12V_P</td><td class="c">输入</td><td class="c">12V</td><td>每路 P-MOS 源极</td></tr>
+      <tr><td class="c">SLOT1~10_SIG</td><td class="c">输出</td><td class="c">12V 高边</td><td>经 PPTC 4A 后到 J3</td></tr>
+      <tr><td class="c">PGND</td><td class="c">—</td><td class="c">0V</td><td>货道电机回路线</td></tr>
+      </tbody>
+    </table>
+    <ul class="clean">
+      <li>每路独立：P-MOS 高边 + 栅极分压（Vgs ≈ −6V）+ 100Ω 栅极串阻 + 10k 下拉 + 15V TVS + 100nF + PPTC 4A。</li>
+      <li>控制信号为高时该路导通，输出 12V；为低或上电复位期间保持关断。</li>
+      <li>单路持续 3A，PPTC 4A 保证正常出货不误动作，短路时限制输出。</li>
+      <li>输出端并联 100nF 与 TVS，抑制货道线束较长带来的开关尖峰。</li>
+    </ul>
+  </div>
+</div>
+
+<h4 class="sub">3.4　通信区<span class="tag">U2 / J5 / J6</span></h4>
+<div class="blk">
+  <div class="h">作用：把 3.3V TTL 串口转换为隔离 RS485，并给 DTU 供电</div>
+  <div class="b">
+    <table class="t">
+      <thead><tr><th style="width:18%">端口</th><th style="width:16%">方向</th><th style="width:22%">电平</th><th>去向</th></tr></thead>
+      <tbody>
+      <tr><td class="c">U2.1 IN</td><td class="c">输入</td><td class="c">3.3V</td><td>核心板 3.3V</td></tr>
+      <tr><td class="c">U2.2 / U2.3</td><td class="c">双向</td><td class="c">3.3V TTL</td><td>U2.TX → PA3(RX)，U2.RX → PA2(TX)</td></tr>
+      <tr><td class="c">U2.4 / U2.5</td><td class="c">—</td><td class="c">隔离两侧地</td><td>4 脚接 GND，5 脚只接 J5.1</td></tr>
+      <tr><td class="c">U2.6 / U2.7</td><td class="c">双向</td><td class="c">RS485</td><td>B+ → J5.3，A+ → J5.2</td></tr>
+      <tr><td class="c">J6.1 / J6.2</td><td class="c">输出</td><td class="c">12V / PGND</td><td>DTU 供电，经 F14 限流 1A</td></tr>
+      </tbody>
+    </table>
+    <ul class="clean">
+      <li>U2 为带隔离的 485 转 TTL 模块，两侧地必须分开，否则隔离失效。</li>
+      <li>板载 120Ω 端接电阻，通过 JP1 跳线投入；短距离直连时可断开 JP1。</li>
+      <li>DTU 供电经 F14（1A PPTC），DTU 异常时不影响主板其余部分。</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<div class="sect">
+<h3 class="sec"><span class="no">4</span>对外网络连接总表</h3>
+
+<p class="muted">表中只列会出现在连接器上的网络。板内网络（UART2、栅极驱动、分压点等）不对外引出，不在本表范围内。</p>
+
+<table class="t long">
+<thead><tr><th style="width:16%">网络名</th><th style="width:12%" class="c">类型</th><th style="width:22%">出现位置</th><th>说明</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="4">电源与地</td></tr>
+<tr><td class="mono">12V</td><td class="c">电源</td><td>J1.1</td><td>输入常通，板内经 F11 后进入防护链路</td></tr>
+<tr><td class="mono">12V_P</td><td class="c">电源</td><td>J4.1、J4.2、J6.1（经 F14）</td><td>驱动电源，10 路电机与 DTU 共用</td></tr>
+<tr><td class="mono">5V</td><td class="c">电源</td><td>J2.1</td><td>控制电源，供核心板</td></tr>
+<tr><td class="mono">3.3V</td><td class="c">电源</td><td>板内，不引出</td><td>核心板输出，供 U2 与逻辑</td></tr>
+<tr><td class="mono">GND</td><td class="c">地</td><td>J2.2</td><td>控制地</td></tr>
+<tr><td class="mono">PGND</td><td class="c">地</td><td>J1.2、J4.3、J4.4、J6.2</td><td>功率地，经 R44 与 GND 单点相连</td></tr>
+<tr class="grp"><td colspan="4">货道控制</td></tr>
+<tr><td class="mono">SLOT1_SIG ~ SLOT10_SIG</td><td class="c">输出</td><td>J3.1 ~ J3.10</td><td>12V 高边，单路 3A，与货道编号一一对应</td></tr>
+<tr class="grp"><td colspan="4">通信</td></tr>
+<tr><td class="mono">RS485_A</td><td class="c">差分</td><td>J5.2</td><td>对应 DTU 的 A 端</td></tr>
+<tr><td class="mono">RS485_B</td><td class="c">差分</td><td>J5.3</td><td>对应 DTU 的 B 端</td></tr>
+<tr><td class="mono">RS485_G</td><td class="c">地</td><td>J5.1</td><td>隔离侧地，仅连 DTU 信号地</td></tr>
+<tr><td class="mono">DTU_12V</td><td class="c">电源</td><td>J6.1</td><td>12V_P 经 F14 后的 DTU 供电</td></tr>
+</tbody>
+</table>
+
+<div class="note"><b>测量取点：</b>板上不设测试点。需要测量时直接取这些位置：12V 在 J1 端子、12V_P 在 J4 端子、5V 在 J2 端子、
+GND / PGND 在 J2.2 / J1.2，各路输出在 J3 对应脚，485 差分在 J5 的 2、3 脚。</div>
+</div>
+
+<div class="sect">
+<h3 class="sec"><span class="no">5</span>物料清单（BOM）</h3>
+
+<table class="t long dense">
+<thead><tr><th style="width:16%">位号</th><th style="width:34%">型号 / 参数</th><th style="width:16%">封装</th><th class="c" style="width:8%">数量</th><th>备注</th></tr></thead>
+<tbody>
+<tr class="grp"><td colspan="5">主控与连接</td></tr>
+<tr><td>U1</td><td>STM32F407VGT6-PRO 核心板</td><td>2 × 20P</td><td class="c">1</td><td>成品模块</td></tr>
+<tr><td>H1、H2</td><td>2.54mm 2 × 20 排母</td><td>直插</td><td class="c">2</td><td>与核心板对插</td></tr>
+<tr><td>U2</td><td>隔离 485 转 TTL 模块</td><td>自定义 7 脚</td><td class="c">1</td><td>3.3V 供电</td></tr>
+<tr><td>J1、J2、J6</td><td>3.81mm 2P 螺钉端子</td><td>直插</td><td class="c">3</td><td>—</td></tr>
+<tr><td>J3</td><td>3.81mm 10P 螺钉端子</td><td>直插</td><td class="c">1</td><td>货道信号</td></tr>
+<tr><td>J4</td><td>3.81mm 4P 螺钉端子</td><td>直插</td><td class="c">1</td><td>货道电源</td></tr>
+<tr><td>J5</td><td>3.81mm 3P 螺钉端子</td><td>直插</td><td class="c">1</td><td>485</td></tr>
+<tr><td>JP1</td><td>2.54mm 2P 跳线</td><td>直插</td><td class="c">1</td><td>120Ω 端接选择</td></tr>
+<tr class="grp"><td colspan="5">货道驱动</td></tr>
+<tr><td>Q1 ~ Q10、Q21</td><td>AO4407A（P-MOS，−30V / −14A）</td><td>SOP-8</td><td class="c">11</td><td>Q21 为防反接</td></tr>
+<tr><td>Q11 ~ Q20</td><td>2N7002（N-MOS，60V）</td><td>SOT-23</td><td class="c">10</td><td>栅极驱动</td></tr>
+<tr><td>Q22</td><td>AO3401A（P-MOS）</td><td>SOT-23</td><td class="c">1</td><td>5V 防反接</td></tr>
+<tr><td>R1 ~ R10、R11 ~ R20、R31 ~ R40</td><td>10kΩ</td><td>0603</td><td class="c">30</td><td>上拉 / 分压 / 下拉</td></tr>
+<tr><td>R21 ~ R30</td><td>100Ω</td><td>0603</td><td class="c">10</td><td>栅极串阻</td></tr>
+<tr><td>D1 ~ D10</td><td>SMAJ15A（TVS）</td><td>SMA</td><td class="c">10</td><td>货道输出保护</td></tr>
+<tr><td>C1 ~ C10</td><td>100nF</td><td>0603</td><td class="c">10</td><td>输出滤波</td></tr>
+<tr><td>F1 ~ F10</td><td>PPTC 4A / 30V</td><td>2920</td><td class="c">10</td><td>逐路过流保护</td></tr>
+<tr class="grp"><td colspan="5">电源入口</td></tr>
+<tr><td>F11</td><td>保险丝 10A / 250V 慢断</td><td>5 × 20 + 座</td><td class="c">1</td><td>12V 总保险</td></tr>
+<tr><td>F12</td><td>保险丝 3A / 250V 慢断</td><td>5 × 20 + 座</td><td class="c">1</td><td>5V 总保险</td></tr>
+<tr><td>F14</td><td>PPTC 1A / 30V</td><td>1812</td><td class="c">1</td><td>DTU 供电保护</td></tr>
+<tr><td>L1</td><td>磁珠 600Ω@100MHz / 3A</td><td>1812</td><td class="c">1</td><td>12V_P 滤波</td></tr>
+<tr><td>R44</td><td>0Ω</td><td>0805</td><td class="c">1</td><td>GND / PGND 单点</td></tr>
+<tr><td>R41、R42</td><td>10kΩ</td><td>0603</td><td class="c">2</td><td>防反接栅极</td></tr>
+<tr><td>R43</td><td>120Ω</td><td>0603</td><td class="c">1</td><td>485 端接</td></tr>
+<tr><td>D11</td><td>BZT52C15（稳压管）</td><td>SOD-123</td><td class="c">1</td><td>防反接栅极钳位</td></tr>
+<tr><td>D12</td><td>SMBJ15A（TVS）</td><td>SMB</td><td class="c">1</td><td>12V_P 钳位</td></tr>
+<tr><td>D13</td><td>SMBJ5.0A（TVS）</td><td>SMB</td><td class="c">1</td><td>5V 钳位</td></tr>
+<tr><td>C11</td><td>1000µF / 35V 电解</td><td>10 × 10</td><td class="c">1</td><td>12V_P 储能</td></tr>
+<tr><td>C12</td><td>100nF</td><td>0603</td><td class="c">1</td><td>12V_P 高频</td></tr>
+<tr><td>C13</td><td>470µF / 16V 电解</td><td>8 × 8</td><td class="c">1</td><td>5V 储能</td></tr>
+<tr><td>C14</td><td>100nF</td><td>0603</td><td class="c">1</td><td>5V 高频</td></tr>
+<tr><td>C15、C16、C17</td><td>100nF</td><td>0603</td><td class="c">3</td><td>5V / 3.3V / U2 去耦</td></tr>
+</tbody>
+</table>
+</div>
+
+<div class="flow">
+<h3 class="sec"><span class="no">6</span>画图与焊接注意事项</h3>
+
+<h4 class="sub">6.1　电源入口区</h4>
+<ul class="clean">
+<li>F11（10A）与 F12（3A）用保险丝座，先贴片后装保险丝，最后一步再插管。</li>
+<li>Q21 为 P-MOS 防反接：漏极朝输入、源极朝输出，方向装反将直通失效。</li>
+<li>C11（1000µF）注意极性，丝印标识与实物负极条一致。</li>
+<li>R44（0Ω）是 GND 与 PGND 唯一连接点，位置放在两片铺铜交界处，不要加锡加粗成大片连接。</li>
+<li>12V_P 主回路按 10A 以上设计：走线宽度 ≥ 6mm 或整片铺铜，J1、J4 附近多打过孔，建议 2oz 铜厚或加锡处理。</li>
+</ul>
+
+<h4 class="sub">6.2　主控区</h4>
+<ul class="clean">
+<li>H1 / H2 排母先焊一端两脚定位，确认与核心板对插顺畅后再焊其余 pin，避免孔位错位。</li>
+<li>排母焊盘与核心板丝印 1~80 一一对应，插装前用万用表确认 1 脚与板边标记同侧。</li>
+<li>C15 / C16 紧靠排母的 5V、3.3V 脚位放置，地回流路径尽量短。</li>
+</ul>
+
+<h4 class="sub">6.3　货道驱动区</h4>
+<ul class="clean">
+<li>AO4407A 为 SOP-8，1/2/3 脚为源极、4 脚栅极、5~8 脚漏极；2N7002 为 1 栅、2 源、3 漏。</li>
+<li>10 路布局按货道顺序自左向右排列，与 J3 的 1~10 脚顺序一致，便于逐路排查。</li>
+<li>每路输出先经 PPTC 再并 TVS 与 100nF，顺序不要颠倒（PPTC 靠 MOS 一侧）。</li>
+<li>大电流回路（12V_P → MOS → PPTC → J3）走线短而宽；栅极分压与 100Ω 串阻走细线即可。</li>
+<li>焊接后逐路测量：栅极对源极在关断时应为 0V，导通时约 −6V。</li>
+</ul>
+
+<h4 class="sub">6.4　通信区</h4>
+<ul class="clean">
+<li>U2 模块按自定义 7 脚封装焊接，1 脚（IN）位置与丝印缺口对应。</li>
+<li>U2 的 5 脚（485 侧地）只连 J5.1，禁止与板内 GND 相连，这是隔离是否有效的关键。</li>
+<li>JP1 与 R43（120Ω）靠近 U2 放置，跳线帽最后装配。</li>
+<li>J5 与 J6 相邻布置，接 DTU 时线束分开走，避免 12V 回路干扰差分线。</li>
+</ul>
+
+<h4 class="sub">6.5　连接器与线束</h4>
+<ul class="clean">
+<li>六个连接器统一 3.81mm 间距，端子方向一致（进线口朝板边），便于机柜内布线。</li>
+<li>J3 为 10P，插头有方向性，插反会整体错位，插接前核对插头 1 脚标记。</li>
+<li>货道线束返工时按 J3 的 1~10 顺序重新压接，压接后逐根通断核对。</li>
+<li>J4 的两针 12V_P 与两针 PGND 在线束侧并接，用以分担总电流。</li>
+</ul>
+
+<h4 class="sub">6.6　上电与联调顺序</h4>
+<ul class="clean">
+<li>① 只接 J2（5V），在 J2 端子量到 5V，核心板 3.3V 输出脚量到 3.3V，确认可被烧录。</li>
+<li>② 接 J1（12V），在 J1 端子量到 12V，J4 端子量到 12V_P；GND 与 PGND 之间接近 0Ω（经 R44）。</li>
+<li>③ 不接货道，逐路下发指令，用万用表在 J3 的 1~10 对应脚上确认输出 12V。</li>
+<li>④ 接 J4 与 J3，单路试出货，观察 12V_P 在 J4 端子的跌落是否在允许范围。</li>
+<li>⑤ 最后接 J5 / J6，用串口助手确认与 DTU 的收发正常。</li>
+</ul>
+
+<div class="warn"><b>烧录提醒：</b>板内无防倒灌二极管，使用核心板 USB 烧录时请先断开 J2 的 5V 输入，避免外部 5V 与 USB 供电互相顶。</div>
+</div>
+
+</body>
+</html>
